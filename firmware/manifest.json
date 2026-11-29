@@ -1,0 +1,135 @@
+{
+  "format": 1,
+  "images": [
+    {
+      "type": "gp2040",
+      "version": "0.7.12-clover-angle.8",
+      "board": "clover-rp2040-2m-gp28-29",
+      "latest": true,
+      "path": "firmware/gp2040-latest.uf2",
+      "bytes": 2440192,
+      "sha256": "3781ca16670584e02b478ff3abac79450e9600a708c371cf822d88c817d8a9ac",
+      "codeBytes": 1220096,
+      "codeSha256": "5a7c91b7f1ee2305cd80f15cb8b0727c1988119c416b093a1389af4ccaaab8f6",
+      "supportsAngleOffset": true,
+      "supportsCustomDeadzone": true
+    },
+    {
+      "type": "gp2040",
+      "version": "0.7.11",
+      "board": "clover-rp2040-2m-gp28-29",
+      "latest": false,
+      "path": null,
+      "bytes": 2210816,
+      "sha256": "5a8ed457b53cfc06b330f9ffadea1268b1a694cfd5ede791a66f494153b17b25",
+      "codeBytes": 1105408,
+      "codeSha256": "2ceb1fd91b41a4cd2683bf071fecb9cb0319df2e9a33b3d4a345215fc1462012"
+    },
+    {
+      "type": "qmk",
+      "version": "0.29.11-angle15.1",
+      "board": "clover-rp2040-2m-gp28-29",
+      "latest": true,
+      "path": "firmware/qmk-latest.uf2",
+      "bytes": 79872,
+      "sha256": "5e692c26ea55599ac573031b30477db0f5e0b2745547d10d25edf7e53958dcae",
+      "codeBytes": 39936,
+      "codeSha256": "1ef541a5f56eab64858113ceda7070f89a230212fc5ad4b0554839ad0e6ee6f0",
+      "angle1Step15": true
+    },
+    {
+      "type": "gp2040",
+      "version": "0.7.12-clover-gp27-boot.1",
+      "board": "clover-rp2040-2m-gp28-29",
+      "latest": false,
+      "path": null,
+      "bytes": 2427904,
+      "sha256": "131da12eb7aa85bdf7aa1c951bc2ff6af889f5a14a7e1fe629347b197d55811b",
+      "codeBytes": 1213952,
+      "codeSha256": "f5646cc0db9b294b696651d19fc7c63a6a5c2a1e0f60a4d9147bf1155740eea7"
+    },
+    {
+      "type": "gp2040",
+      "version": "0.7.12-clover-gp27-boot.2",
+      "board": "clover-rp2040-2m-gp28-29",
+      "latest": false,
+      "path": null,
+      "bytes": 2428416,
+      "sha256": "049aa4dfa56d93c4d2753ecab1efa1767c955b8223f60025e1481b2ceced7246",
+      "codeBytes": 1214208,
+      "codeSha256": "a312e7780d6963f3fe4b4ef945d0186db37ce36da21e682b03323b59953971c7"
+    },
+    {
+      "type": "gp2040",
+      "version": "0.7.12-clover-angle.3",
+      "board": "clover-rp2040-2m-gp28-29",
+      "latest": false,
+      "path": null,
+      "bytes": 2432512,
+      "sha256": "2314403709a16715dbdbc90459080c140b476c4197ad4d061fb24bf80fe3ee82",
+      "codeBytes": 1216256,
+      "codeSha256": "cfae9303471aa5485c297ba4a1c87d19eec8f214bf7ea1445a5e39219aaa263b"
+    },
+    {
+      "type": "gp2040",
+      "version": "0.7.12-clover-angle.4",
+      "board": "clover-rp2040-2m-gp28-29",
+      "latest": false,
+      "path": null,
+      "bytes": 2432512,
+      "sha256": "593880858dcc0f14d8699a40fab58f58dd39603c68420aa9820ea826d9d6a164",
+      "codeBytes": 1216256,
+      "codeSha256": "4aaa9040de5fd7639ca5f91074ea623ec94c62b8b931c3ee346b1d6d20b2f8c8",
+      "supportsAngleOffset": true
+    },
+    {
+      "type": "gp2040",
+      "version": "0.7.12-clover-angle.5",
+      "board": "clover-rp2040-2m-gp28-29",
+      "latest": false,
+      "path": null,
+      "bytes": 2433024,
+      "sha256": "acdbbd36d1c2d6f75e343e900423ee7467b6c7db86d295ac2240bf7348a0f001",
+      "codeBytes": 1216512,
+      "codeSha256": "03b71a306a9b91c808a0979dfe890086000ee3331c3eada57e115d31f899eafb",
+      "supportsAngleOffset": true
+    },
+    {
+      "type": "gp2040",
+      "version": "0.7.12-clover-angle.6",
+      "board": "clover-rp2040-2m-gp28-29",
+      "latest": false,
+      "path": null,
+      "bytes": 2439680,
+      "sha256": "6dd8d9b0dc7a0bd81c93faa7a7a2d0c177e34179cf07b39971d65cf1bd69e331",
+      "codeBytes": 1219840,
+      "codeSha256": "b0d9c2f627e65cf011f1099c429f87857337455c3b038821ddfbf7b1f1b7f2d9",
+      "supportsAngleOffset": true,
+      "supportsCustomDeadzone": true
+    },
+    {
+      "type": "gp2040",
+      "version": "0.7.12-clover-angle.7",
+      "board": "clover-rp2040-2m-gp28-29",
+      "latest": false,
+      "path": null,
+      "bytes": 2440192,
+      "sha256": "9c2ededc0dfcda92213409b344c25ecc4c8f22e623dc7a05e794cdd249b1948d",
+      "codeBytes": 1220096,
+      "codeSha256": "f1382715cfae441e62c0417486edac5a4db5189c3c3567eba5557cd701312c3b",
+      "supportsAngleOffset": true,
+      "supportsCustomDeadzone": true
+    },
+    {
+      "type": "qmk",
+      "version": "0.29.11-clover (出荷版)",
+      "board": "clover-rp2040-2m-gp28-29",
+      "latest": false,
+      "path": null,
+      "bytes": 79872,
+      "sha256": "c0b010e3445d6d353c48525544d270090643299fc7c4904b20c381671e4c469b",
+      "codeBytes": 39936,
+      "codeSha256": "180d898be1de9e9bd7c731a519ca4aa7b7c5e100f856377dc6dbacb43f77ca44"
+    }
+  ]
+}

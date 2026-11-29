@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="岩田製作所のキーボードジョイスティック書き換えツール。">
+  <title>キーボードジョイスティック書き換え</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><button id="logo-toggle" class="logo-button" aria-label="岩田製作所：管理用の操作を表示" aria-pressed="false"><img class="logo" src="./assets/logo.png" alt="岩田製作所" width="1044" height="421"></button></header>
+<main id="app" aria-live="polite"><h1>本体を書き換える</h1><p>読み込み中…</p></main>
+<template id="license-content">
+<h2>■ライセンス■</h2>
+<p>本製品はオープンソースのGP2040-CEを使用しています<br>GP2040-CEはMITライセンスで公開されています</p>
+<p>ソースコード: <a href="https://github.com/OpenStickCommunity/GP2040-CE">https://github.com/OpenStickCommunity/GP2040-CE</a></p>
+<p>改変を加えたソースコードは開示可能です。ご希望の方はお申し出ください</p>
+<p>著作権表示・ライセンス全文: <a href="https://github.com/OpenStickCommunity/GP2040-CE/blob/v0.7.12/LICENSE">https://github.com/OpenStickCommunity/GP2040-CE/blob/v0.7.12/LICENSE</a></p>
+<p>本製品はオープンソースのQMK Firmwareを使用しています<br>QMK Firmware本体はGPL-2.0-or-laterで公開されています<br>本製品のキーボード出力ファームウェアはChibiOSを含むため、GPLv3に基づいて提供します</p>
+<p>ソースコード: <a href="https://github.com/qmk/qmk_firmware">https://github.com/qmk/qmk_firmware</a></p>
+<p>改変を加えたソースコードは開示可能です。ご希望の方はお申し出ください</p>
+<p>ライセンス全文: <a href="https://www.gnu.org/licenses/gpl-3.0.html">https://www.gnu.org/licenses/gpl-3.0.html</a></p>
+<p>コントローラー出力は GP2040-CE ベース<br>キーボード出力は QMK ベースで作成しています</p>
+<p><a href="https://github.com/Masayoshi-Iwata/device-writer/blob/main/firmware/README.md">本製品のファームウェアに対応するソース</a></p>
+</template>
+<noscript>このページを使うにはJavaScriptを有効にしてください。</noscript>
+<template id="boot-help-content">
+  <ol class="boot-steps">
+    <li>
+      <p>USBケーブルを抜き、背面の丸印のネジ2個を外してケースを開けてください。</p>
+      <div class="boot-screws">
+        <img data-asset="back-display.jpg" alt="背面上部にある、丸印で示した2個のネジ" width="1024" height="576">
+        <svg viewBox="0 0 1024 576" aria-hidden="true"><g fill="none" stroke="white" stroke-width="12"><circle cx="454" cy="109" r="25"/><circle cx="687" cy="109" r="25"/></g><g fill="none" stroke="#df4b13" stroke-width="6"><circle cx="454" cy="109" r="25"/><circle cx="687" cy="109" r="25"/></g></svg>
+      </div>
+    </li>
+    <li>
+      <div class="boot-board-step">
+        <figure class="boot-board">
+          <div class="boot-board-photo"><img data-asset="board-boot.png" alt="USB端子を上にした基板。下部左側の丸印がBOOTボタン" width="132" height="286"><span class="boot-button-mark" aria-hidden="true"></span></div>
+          <figcaption>BOOT（左側）</figcaption>
+        </figure>
+        <p>丸印のBOOTボタンを押したまま、USBケーブルを接続してください。<br>接続後は、BOOTボタンから指を離してください。</p>
+      </div>
+    </li>
+  </ol>
+</template>
+</body>
+</html>
