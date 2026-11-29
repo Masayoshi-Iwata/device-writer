@@ -27,6 +27,14 @@ main{max-width:540px;margin:12px auto 24px;padding:28px 32px;background:white;bo
 .driver-selection > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px; padding: 6px; }
 .driver-selection dt { font-size: 14px; }
 .driver-selection dd { margin: 0; font-weight: 600; }
+.driver-choices { display: grid; gap: 8px; }
+.driver-choices p { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.driver-zadig { margin: 14px 0; text-align: center; }
+.driver-zadig figcaption { margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+.driver-zadig > div { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.driver-zadig > div > div { padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
+.driver-zadig strong, .driver-zadig > div > div span { display: block; }
+.driver-zadig > div > div:last-child { border-color: var(--green); background: #f1f6eb; }
 @media(max-width:600px){header{padding:18px 22px}.logo{width:110px}main{margin:5px 16px 24px;padding:24px 22px}.progress{margin-bottom:24px}h1{font-size:21px}.choice{font-size:16px;padding:20px 16px}dialog{padding:20px}dialog h2{font-size:19px}}
 /* 提供ロゴの白背景にページ全体を合わせる。 */
 .gamepad-monitor{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}.gamepad-monitor h2{font-size:14px;overflow-wrap:anywhere;margin:0 0 16px}.gamepad-monitor .stick-test{position:relative}.gamepad-monitor .stick-dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.input-check span+span{min-height:1.6em}a.secondary{text-align:center;text-decoration:none}

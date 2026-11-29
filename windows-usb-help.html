@@ -33,13 +33,18 @@
       </div>
       <figcaption>WinUSBを確認するのは、図の「ブラウザの書き込み口」です。</figcaption>
     </figure>
-    <p><strong>ドライブが見えない場合</strong>は、本体の案内に沿ってBOOT操作をやり直し、データ通信対応のUSBケーブルでPCに直接つなぎます。</p>
-    <p><strong>ドライブが見える場合</strong>は、PC版のChromeまたはEdgeでDevice Writerを開き、<code>RP2 Boot</code> を選び直します。接続できない場合は、次へ進みます。</p>
+    <div class="driver-choices">
+      <p><strong>ドライブが見えない</strong><br>本体の案内に沿ってBOOT操作をやり直し、データ通信対応のUSBケーブルでPCに直接つなぎます。まず <code>RPI-RP2</code> の表示を確認します。</p>
+      <p><strong>ドライブは見えるのに接続できない</strong><br>PC版ChromeまたはEdgeで <code>RP2 Boot</code> を選び直し、つながらない場合は <a href="#check-driver">ドライバーの確認へ進みます</a>。</p>
+    </div>
   </section>
 
-  <section>
-    <h2>2. Windowsのドライバーを確認</h2>
-    <p>Zadigを起動し、対象が一覧に出ない場合は <kbd>Options</kbd> → <kbd>List All Devices</kbd> を選びます。 <a href="https://zadig.akeo.ie/">Zadig公式ダウンロード</a>・<a href="https://github.com/pbatard/libwdi/wiki/Zadig#basic-usage">画面付きの公式手順</a></p>
+  <section id="check-driver">
+    <h2>2. Zadigで現在のドライバーを確認</h2>
+    <p><code>RPI-RP2</code> が見える状態で、本体をUSBにつないだまま進めます。Device Writerの元のタブは開いたままにします。</p>
+    <a class="secondary" href="https://zadig.akeo.ie/" target="_blank" rel="noopener">Zadigの公式ダウンロードを開く（別タブ）</a>
+    <p>公式サイトの <kbd>Download</kbd> 欄で <strong>Zadig</strong> のリンクを押し、ダウンロードした <code>.exe</code> を開きます。起動にはWindowsの管理者の許可が必要です。</p>
+    <p>一覧で下の名前を選びます。見つからない場合は <kbd>Options</kbd> → <kbd>List All Devices</kbd> を選びます。 <a href="https://github.com/pbatard/libwdi/wiki/Zadig#basic-usage" target="_blank" rel="noopener">Zadigの画面例（公式・別タブ）</a></p>
     <dl class="driver-selection">
       <div>
         <dt>一覧で選ぶデバイス</dt>
@@ -49,21 +54,28 @@
         <dt>USB IDとインターフェース</dt>
         <dd><code>2E8A : 0003</code> ／ <code>01</code></dd>
       </div>
-      <div>
-        <dt>導入先のドライバー</dt>
-        <dd><code>WinUSB</code></dd>
-      </div>
     </dl>
-    <p class="message"><strong>RP2 Boot (Interface 1)</strong> の名前とUSB IDが図と一致したときだけ、導入へ進みます。確認できないときは、表示された名前とUSB IDをサポートに伝えてください。</p>
-    <p>左側の現在のドライバー欄を確認します。既に <code>WinUSB</code> の場合は、他の書き込みツールやタブを閉じてUSBをつなぎ直します。別の対応ブラウザでも試せます。</p>
-    <p>未設定、または別のドライバーの場合は、右側を <code>WinUSB</code> にして <kbd>Install Driver</kbd> または <kbd>Replace Driver</kbd> を選びます。 <a href="https://github.com/raspberrypi/picotool#zadig">Raspberry Pi公式の導入手順</a></p>
-    <p>デバイス マネージャーで「コード 28」が出ている場合は、対象のドライバーが未導入です。 <a href="https://support.microsoft.com/ja-jp/windows/hardware/drivers/error-codes-in-device-manager-in-windows">Microsoftのエラーコード一覧</a></p>
+    <p class="message">デバイス名、USB IDとインターフェースが上の表示と一致することを確認します。一致を確認できないときは、選んだ項目の表示をサポートに伝えてください。</p>
+    <figure class="driver-zadig">
+      <figcaption>Zadigで見る場所</figcaption>
+      <div>
+        <div><strong>左側</strong><span>今入っているドライバー</span></div>
+        <span aria-hidden="true">→</span>
+        <div><strong>右側</strong><span>導入するときは <code>WinUSB</code> を選択</span></div>
+      </div>
+    </figure>
+    <div class="driver-choices">
+      <p><strong>左側に <code>WinUSB</code> がある</strong><br>他の書き込みツールやタブを閉じ、<a href="#retry-connection">接続し直す手順へ進みます</a>。</p>
+      <p><strong>左側が未設定か、別のドライバーが表示される</strong><br>対象が一致する場合は、右側を <code>WinUSB</code> にし、<kbd>Install Driver</kbd> または <kbd>Replace Driver</kbd> を押します。成功が表示されるまで待ちます。 <a href="https://github.com/raspberrypi/picotool#zadig" target="_blank" rel="noopener">Raspberry Pi公式の導入手順</a></p>
+    </div>
+    <p>デバイス マネージャーで「コード 28」が出ている場合は、対象のドライバーが未導入です。 <a href="https://support.microsoft.com/ja-jp/windows/hardware/drivers/error-codes-in-device-manager-in-windows" target="_blank" rel="noopener">Microsoftのエラーコード一覧</a></p>
   </section>
 
-  <section>
-    <h2>3. Device Writerで接続し直す</h2>
-    <p>導入が完了したら、USBを抜いて書き込み用の状態でつなぎ直します。元のDevice Writerのタブで「接続し直す」を押し、<code>RP2 Boot</code> を選びます。この案内だけを開いた場合は、下のボタンからDevice Writerを開きます。</p>
+  <section id="retry-connection">
+    <h2>3. 元のDevice Writerで接続し直す</h2>
+    <p>USBを抜いて書き込み用の状態でつなぎ直します。元のDevice Writerのタブに戻り、「接続し直す」を押して <code>RP2 Boot</code> を選びます。案内だけを開いた方は、下のボタンからDevice Writerを開きます。</p>
     <p>接続案内に「USBドライブから書き込む」が表示されている場合は、その画面のコピー手順も使えます。</p>
+    <p>まだ接続できない場合は、<code>RPI-RP2</code> が表示されたか、Zadigで選んだ項目の名前と左側の表示、Device Writerのエラー文をサポートへお伝えください。</p>
   </section>
   <a class="secondary" href="./">Device Writerを開く</a>
 </main>

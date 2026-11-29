@@ -131,7 +131,7 @@ export function createConnectionGuides(ui, actions) {
       ]);
     }
     if (!error) bootButtonHelp(back, '本体が候補に表示されない場合');
-    const driverHelp = add(el('a', 'WindowsのUSB接続・ドライバー案内（別タブ）', 'back'));
+    const driverHelp = add(el('a', 'Windowsで「RP2 Boot」が見つからない・接続できない場合（別タブ）', 'back'));
     driverHelp.href = './windows-usb-help.html';
     driverHelp.target = '_blank';
     driverHelp.rel = 'noopener';
