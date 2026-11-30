@@ -21,7 +21,7 @@ const labels = { gp2040: 'コントローラー出力', qmk: 'キーボード出
 const orientationOptions = [['デフォルト', 30], ['上向きに倒したら前進', 31], ['UP STICK', 32], ['SIDE STICK', 33]];
 const angleOptions = [0, 15, 30, 45, 60, 75];
 let manufacturingVisible = false;
-const state = { route: null, intent: null, stage: 'start', busy: false, boot: null, alternateBoot: false, flash: null, info: null, keys: null, orientation: null, angleSelection: null, directionRatioSelection: null, inputThresholdSelection: null, target: null, backup: null, restored: null, saved: false, armed: false, eraseRequested: false, gpBackup: null, manualSettingsIncluded: false, settingsDraft: null };
+const state = { route: null, intent: null, stage: 'start', busy: false, boot: null, alternateBoot: false, flash: null, info: null, keys: null, orientation: null, angleSelection: null, directionRatioSelection: null, inputThresholdSelection: null, target: null, backup: null, restored: null, saved: false, backupDownload: null, armed: false, eraseRequested: false, gpBackup: null, manualSettingsIncluded: false, settingsDraft: null };
 let manifest, manifestRequest, testTimer, keyCaptureCleanup;
 const pendingKey = 'clover-pending-keys-v1';
 const pendingTargetKey = 'clover-pending-target-v1';
@@ -112,7 +112,7 @@ function download(name, value, type = 'application/octet-stream') {
 function saveKeys(keys) { localStorage.setItem(pendingKey, JSON.stringify(keys)); }
 function cachedKeys() { try { const keys = JSON.parse(localStorage.getItem(pendingKey)); return Array.isArray(keys) && keys.length === 48 && keys.every(k => Number.isInteger(k) && k >= 0 && k <= 65535) ? keys : null; } catch { return null; } }
 async function start() {
-  state.writingAttempted = false; state.gpBackup = null; state.manualSettingsIncluded = false;
+  state.writingAttempted = false; state.gpBackup = null; state.manualSettingsIncluded = false; state.backupDownload = null;
   await state.boot?.close(); state.boot = null; state.alternateBoot = false; state.flash = null; state.originalFlash = null; state.info = null; state.target = null; state.backup = null; state.saved = false; state.orientation = null; state.angleSelection = null; state.directionRatioSelection = null; state.inputThresholdSelection = null; state.keys = null; state.expectedPostKeys = null; state.restored = null; state.eraseRequested = false; state.intent = null; state.settingsDraft = null; state.route = null;
   renderStartMenu({
     ui: { page, button, manufacturingButton, details, photo, paragraph, el },
@@ -410,6 +410,7 @@ async function inspectBootFlash() {
     state.orientation = decodeQmkOrientation(state.keys[9]);
   } else if (state.info.type === 'blank') { state.keys = null; state.orientation = null; }
   state.backup = requiresBackup(state.info) ? await makeBackup(state.originalFlash, state.info, state.keys) : null; state.saved = false;
+  state.backupDownload = null;
   if (state.info.type === 'unknown') { unknownDevice(); return; }
   if (state.eraseRequested) { eraseConfirm(); return; }
   if (state.intent === 'settings') {
@@ -460,12 +461,12 @@ async function qmkNeedsRead() {
   state.backup = await makeBackup(state.flash, state.info);
   page('向きを読み取るため通常起動します');
   button('通常起動して続ける', async () => { await state.boot.reboot(); state.boot = null; keyboardGuide(); });
-  button('バックアップを保存', saveBackup, 'secondary'); button('バックアップから復元', chooseRestore, 'back');
+  button('バックアップを保存', downloadBackup, 'secondary'); button('バックアップから復元', chooseRestore, 'back');
 }
 function unknownDevice() {
   page('対応を確認できませんでした');
   paragraph('微修正版や旧配線の可能性があります。未確認のため、現在は書き換えを止めています。', 'message');
-  button('現在の内容をバックアップ', saveBackup); button('バックアップから復元', chooseRestore, 'secondary');
+  button('現在の内容をバックアップ', downloadBackup); button('バックアップから復元', chooseRestore, 'secondary');
   button('元の状態で起動', async () => { await state.boot.reboot(); state.boot = null; await start(); }, 'back');
 }
 function targetPage() {
@@ -478,8 +479,7 @@ function eraseConfirm() {
   if (!state.eraseRequested || !state.boot?.ready || !state.flash || !state.backup) throw new Error('本体の内容を確認できませんでした。');
   page('未書き込みの状態に戻す', 'confirm');
   paragraph('プログラムと設定をすべて消去します。');
-  if (!state.saved) paragraph('先にバックアップを保存してください。');
-  button(state.saved ? 'バックアップをもう一度保存' : 'バックアップを保存', async () => { await saveBackup(); eraseConfirm(); }, 'secondary');
+  backupSaveControls('先にバックアップを保存してください。', eraseConfirm);
   const erase = button('消去を実行する', executeErase); erase.disabled = !state.saved;
   button('中止して本体を戻す', cancelErase, 'back');
 }
@@ -741,7 +741,7 @@ function settingsPage() {
   page(`${labels[state.info.type]}の設定を変える`, 'confirm');
   if (!state.info.verified) {
     paragraph('この本体の設定形式を確認できないため、変更を止めています。', 'message');
-    button('バックアップを保存', saveBackup, 'secondary');
+    button('バックアップを保存', downloadBackup, 'secondary');
     button('中止して本体を戻す', cancelErase, 'back');
     return;
   }
@@ -814,8 +814,7 @@ function settingsPage() {
       settingSelect(name, options, current, value => { draft.buttons[index] = Number(value); });
     });
   } else if (draft.buttonError) paragraph('ボタンの設定を読み取れないため、ボタンの割当は変更できません。', 'message');
-  if (!state.saved) paragraph('設定を保存する前にバックアップを保存してください。');
-  button(state.saved ? 'バックアップをもう一度保存' : 'バックアップを保存', async () => { await saveBackup(); settingsPage(); }, 'secondary');
+  backupSaveControls('設定を保存する前にバックアップを保存してください。', settingsPage);
   save = button('設定を保存', executeSettings);
   save.disabled = !state.saved || !refreshDeadzone();
   button('中止して本体を戻す', cancelErase, 'back');
@@ -854,15 +853,82 @@ async function executeSettings() {
   state.target = { type }; state.armed = false; localStorage.removeItem(pendingKey);
   testPage();
 }
-async function saveBackup() {
+async function downloadBackup() {
   if (!state.backup) throw new Error('バックアップがまだありません。');
   const bytes = await packBackup(state.backup);
   download(backupFilename(), bytes);
-  state.saved = true;
+}
+async function saveBackup() {
+  const { backup, boot, backupDownload } = state;
+  if (!backup) throw new Error('バックアップがまだありません。');
+  if (!backupConnectionReady(backup, boot)) return false;
+  const name = backupFilename();
+  let handle;
+  if (typeof window.showSaveFilePicker === 'function') {
+    try {
+      handle = await window.showSaveFilePicker({ suggestedName: name, startIn: 'downloads', excludeAcceptAllOption: true,
+        types: [{ description: 'バックアップファイル', accept: { 'application/octet-stream': ['.backup'] } }],
+      });
+    } catch (error) {
+      if (error.name === 'AbortError') { backupConnectionReady(backup, boot); return false; }
+      if (error.name !== 'SecurityError') throw error;
+    }
+  }
+  const bytes = backupDownload?.bytes ?? await packBackup(backup);
+  if (handle) {
+    const writable = await handle.createWritable();
+    try {
+      await writable.write(bytes);
+      await writable.close();
+    } catch (error) {
+      try { await writable.abort(); } catch { /* Preserve the original save failure. */ }
+      throw error;
+    }
+  }
+  if (!backupConnectionReady(backup, boot)) return false;
+  if (handle) {
+    state.saved = true;
+    state.backupDownload = null;
+  } else {
+    download(name, bytes);
+    if (!state.saved) state.backupDownload = { backup, boot, bytes };
+  }
+  return true;
+}
+function backupConnectionReady(backup, boot) {
+  if (state.backup !== backup || state.boot !== boot) return false;
+  if (boot?.ready) return true;
+  if (boot) showBootDisconnect();
+  return false;
+}
+function chooseSavedBackup(review) {
+  const pending = state.backupDownload;
+  if (!pending) return;
+  const input = el('input'); input.type = 'file'; input.accept = '.backup';
+  input.addEventListener('change', () => run(async () => {
+    const file = input.files[0];
+    if (!file || state.backupDownload !== pending || !backupConnectionReady(pending.backup, pending.boot)) return;
+    const bytes = file.size === pending.bytes.length ? new Uint8Array(await file.arrayBuffer()) : null;
+    if (state.backupDownload !== pending || !backupConnectionReady(pending.backup, pending.boot)) return;
+    if (bytes?.length !== pending.bytes.length || !bytes.every((byte, index) => byte === pending.bytes[index])) {
+      throw new Error('バックアップの内容が一致しません。今回保存した .backup ファイルを選んでください。');
+    }
+    state.saved = true;
+    state.backupDownload = null;
+    review();
+  })); input.click();
+}
+function backupSaveControls(message, review) {
+  const downloaded = Boolean(state.backupDownload);
+  if (!state.saved) paragraph(downloaded ? 'ダウンロードした .backup ファイルを選んでください。' : message);
+  if (downloaded) button('保存したファイルを選ぶ', () => chooseSavedBackup(review), 'secondary');
+  button(state.saved || downloaded ? 'バックアップをもう一度保存' : 'バックアップを保存', async () => {
+    if (await saveBackup()) review();
+  }, 'secondary');
 }
 function confirmPage() {
   renderWriteConfirmation({
-    ui: { page, add, el, paragraph, button, details, stickSettingsControls },
+    ui: { page, add, el, paragraph, button, details, stickSettingsControls, backupSaveControls },
     model: {
       sourceType: state.info.type, targetType: state.target.type, verified: state.info.verified,
       labels, orientationOptions, backupRequired: requiresBackup(state.info),
@@ -873,8 +939,7 @@ function confirmPage() {
     actions: {
       executeUpdate, cancel: state.intent === 'firmware' ? cancelErase : targetPage,
       acceptUnknown: checked => { state.acceptedUnknown = checked; },
-      saveBackupAndReview: async () => {
-        await saveBackup();
+      reviewAfterBackup: () => {
         if (state.restored) restoreConfirm();
         else confirmPage();
       },
@@ -1095,8 +1160,12 @@ window.addEventListener('beforeunload', event => { if (state.busy || state.armed
 function bootDisconnected(event) {
   if (state.boot?.device !== event.device) return;
   state.boot.ready = false;
-  if (state.busy) return;
+  if (!state.busy) showBootDisconnect();
+}
+function showBootDisconnect() {
   state.boot = null;
+  state.saved = false;
+  state.backupDownload = null;
   const error = new Error('本体との接続が切れました。接続し直してください。');
   if (state.writingAttempted) showError(error);
   else connectionHelp(state.updaterBack ?? bootGuide, error);

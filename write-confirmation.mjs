@@ -1,10 +1,10 @@
 export function renderWriteConfirmation({ ui, model, actions }) {
-  const { page, add, el, paragraph, button, details, stickSettingsControls } = ui;
+  const { page, add, el, paragraph, button, details, stickSettingsControls, backupSaveControls } = ui;
   const {
     sourceType, targetType, verified, labels, orientationOptions,
     backupRequired, canSaveRecoveryFile, getOrientation, hasSavedBackup,
   } = model;
-  const { executeUpdate, cancel, acceptUnknown, saveBackupAndReview, saveRecoveryFile } = actions;
+  const { executeUpdate, cancel, acceptUnknown, reviewAfterBackup, saveRecoveryFile } = actions;
 
   page('この内容で書き換えます', 'confirm');
   const blank = sourceType === 'blank';
@@ -26,8 +26,7 @@ export function renderWriteConfirmation({ ui, model, actions }) {
   });
   if (backupRequired) {
     const saved = hasSavedBackup();
-    if (!saved) paragraph('先にバックアップを保存してください。');
-    button(saved ? 'バックアップをもう一度保存' : 'バックアップを保存', saveBackupAndReview, 'secondary');
+    backupSaveControls('先にバックアップを保存してください。', reviewAfterBackup);
     const help = details('バックアップについて', ['現在のプログラムと設定を保存します。復元には基板のBOOTSEL操作が必要になる場合があります。']);
     if (saved && canSaveRecoveryFile) {
       help.append(el('p', '直接コピーして復元できるファイルも保存できます。'));
